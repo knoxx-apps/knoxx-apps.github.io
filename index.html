@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knoxx Apps – KnoxxFit: Fitness und Ernährung in einer App</title>
+<meta name="description" content="Knoxx Apps macht KnoxxFit: Kalorien zählen, Barcodes scannen, Training und Wasser tracken. Kostenlos, ohne Werbung, ohne Konto. Deine Daten bleiben auf deinem Handy.">
+<meta name="theme-color" content="#0B110D">
+<link rel="canonical" href="https://knoxx-apps.github.io/">
+<meta property="og:site_name" content="Knoxx Apps">
+<meta property="og:title" content="KnoxxFit von Knoxx Apps">
+<meta property="og:description" content="Fitness und Ernährung in einer App. Kostenlos, ohne Werbung, ohne Konto.">
+<meta property="og:image" content="https://knoxx-apps.github.io/img/og-knoxxfit.jpg">
+<meta property="og:url" content="https://knoxx-apps.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/knoxxapps-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://knoxx-apps.github.io/#org","name":"Knoxx Apps","url":"https://knoxx-apps.github.io/","logo":"https://knoxx-apps.github.io/img/apple-touch-icon.png","email":"knoxxapps@gmail.com","sameAs":["https://www.twitch.tv/arcknoxx","https://discord.gg/zuG4DjdHar"]},
+ {"@type":"MobileApplication","name":"KnoxxFit","operatingSystem":"Android, Wear OS, Web","applicationCategory":"HealthApplication","url":"https://knoxx-apps.github.io/#knoxxfit","publisher":{"@id":"https://knoxx-apps.github.io/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["de","en","es","fr","tr","pl","pt","it","nl"]}
+]}
+</script>
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
+:root{--bg:#0B110D;--card:#121B15;--line:#1F2B23;--ink:#EEF3EF;--muted:#9AA9A0;--green:#1FCB6B;--blue:#2F6FDB;--red:#E5484D;--yellow:#F2B705;--violet:#8B5CF6;
+  --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 26px/1 var(--cond);letter-spacing:.3px}
+.brand img{width:40px;height:40px;border-radius:11px}
+.brand b{color:var(--green)}
+.navr{display:flex;align-items:center;gap:18px}
+.navr a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+.navr a:hover{color:var(--ink)}
+.lang{background:none;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:6px 12px;font:600 14px var(--body);cursor:pointer}
+.studio{padding:56px 0 64px;text-align:center}
+.studio .kicker{display:inline-block;color:var(--green);font:700 15px var(--cond);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+h1{font:700 clamp(46px,8vw,92px)/.92 var(--cond);margin:0 auto 18px;text-transform:uppercase;letter-spacing:.5px;max-width:16ch}
+h1 span{color:var(--green)}
+.lead{font-size:20px;color:var(--muted);max-width:44ch;margin:0 auto 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.studio .cta{justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-radius:14px;padding:15px 22px;font:700 19px/1 var(--cond);letter-spacing:.6px;text-transform:uppercase}
+.btn.main{background:var(--green);color:#0F1A14}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.alt{border:1.5px solid var(--line);color:var(--ink)}
+.btn.alt:hover{border-color:var(--green)}
+.btn small{font:600 12px var(--body);text-transform:none;letter-spacing:0;opacity:.75}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(34px,5vw,54px)/1 var(--cond);text-transform:uppercase;margin:0 0 10px}
+h2 span{color:var(--green)}
+.sub{color:var(--muted);margin:0 0 30px;max-width:62ch}
+.app{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.apphead{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.apphead img{width:72px;height:72px;border-radius:18px}
+.apphead .tag{display:inline-block;background:rgba(242,183,5,.14);color:var(--yellow);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.pills li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;color:var(--muted)}
+.pills li::before{content:"✓ ";color:var(--green);font-weight:700}
+.hero-shot{display:flex;justify-content:center;gap:16px}
+.hero-shot img{width:46%;max-width:250px;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.hero-shot img:last-child{margin-top:48px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.f i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;font-style:normal;font-size:22px;margin-bottom:12px}
+.f h3{font:700 23px/1.1 var(--cond);text-transform:uppercase;margin:0 0 6px}
+.f p{margin:0;color:var(--muted);font-size:16px}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.shots img{width:230px;flex:none;border-radius:22px;border:1px solid var(--line);scroll-snap-align:start}
+.priv{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.priv ul{margin:0;padding:0;list-style:none}
+.priv li{padding:12px 0;border-bottom:1px solid var(--line)}
+.priv li b{color:var(--green)}
+.big{font:700 clamp(64px,10vw,124px)/.9 var(--cond);color:var(--green)}
+.cards2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+a.c:hover{border-color:var(--green)}
+.c h3{font:700 25px/1.1 var(--cond);text-transform:uppercase;margin:6px 0}
+.c p{margin:0;color:var(--muted);font-size:16px}
+.c .ic{font-size:28px}
+.final{text-align:center}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+footer a{color:var(--muted)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.grid,.cards2{grid-template-columns:1fr 1fr}.priv{grid-template-columns:1fr}.navr a.hide-s{display:none}}
+@media(max-width:560px){.grid,.cards2{grid-template-columns:1fr}.lead{font-size:18px}.shots img{width:200px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./"><img src="img/knoxxapps-icon.svg" alt="" width="40" height="40"><span>Knoxx<b>Apps</b></span></a>
+    <div class="navr">
+      <a class="hide-s" href="#knoxxfit">KnoxxFit</a>
+      <a class="hide-s" href="#community" data-en="Community">Community</a>
+      <a class="hide-s" href="#kontakt" data-en="Contact">Kontakt</a>
+      <button class="lang" id="lang" type="button" aria-label="Sprache wechseln / switch language">EN</button>
+    </div>
+  </nav>
+
+  <header class="studio">
+    <div class="kicker" data-en="Independent app studio from Germany">Unabhängiges App-Studio aus Deutschland</div>
+    <h1 data-en="Apps that make <span>everyday life</span> easier">Apps, die deinen <span>Alltag</span> leichter machen</h1>
+    <p class="lead" data-en="We build apps that are free, run without ads and leave your data where it belongs: with you. Our first app is KnoxxFit.">Wir bauen Apps, die kostenlos sind, ohne Werbung auskommen und deine Daten da lassen, wo sie hingehören: bei dir. Unsere erste App heißt KnoxxFit.</p>
+    <div class="cta">
+      <a class="btn main" href="#knoxxfit" data-en="Discover KnoxxFit">KnoxxFit entdecken</a>
+      <a class="btn alt" href="https://discord.gg/zuG4DjdHar" rel="noopener" data-en="Join Discord">Discord beitreten</a>
+    </div>
+  </header>
+</div>
+
+<section id="knoxxfit">
+  <div class="wrap app">
+    <div>
+      <div class="apphead">
+        <img src="img/knoxxfit-icon.png" alt="KnoxxFit" width="72" height="72">
+        <div>
+          <h2 style="margin:0">Knoxx<span>Fit</span></h2>
+          <span class="tag" data-en="Android test phase · web app open to all">Android im Test · Web-App für alle</span>
+        </div>
+      </div>
+      <p class="sub" data-en="Fitness and nutrition in one app: count calories, scan barcodes, track water and workouts, plus a watch app for Wear OS. Instead of three apps, one that stays simple.">Fitness und Ernährung in einer App: Kalorien zählen, Barcodes scannen, Wasser und Training tracken, dazu eine Uhr-App für Wear OS. Statt drei Apps eine, die trotzdem einfach bleibt.</p>
+      <div class="cta">
+        <a class="btn main" href="https://knoxxfit.knoxxapps.workers.dev/app/" data-en="Open in browser">Im Browser starten</a>
+        <a class="btn alt" href="https://knoxxfit.knoxxapps.workers.dev/testen"><span data-en="Android app">Android-App</span> <small data-en="test now">jetzt testen</small></a>
+      </div>
+      <ul class="pills">
+        <li data-en="Free">Kostenlos</li>
+        <li data-en="No ads">Keine Werbung</li>
+        <li data-en="No account needed">Kein Konto nötig</li>
+        <li data-en="Works offline">Funktioniert offline</li>
+        <li data-en="9 languages">9 Sprachen</li>
+        <li data-en="Phone + watch">Handy + Uhr</li>
+      </ul>
+    </div>
+    <div class="hero-shot">
+      <img data-shot="1-heute" src="img/1-heute-de.webp" alt="KnoxxFit Heute-Ansicht" width="540" height="960">
+      <img data-shot="4-training" src="img/4-training-de.webp" alt="KnoxxFit Training" width="540" height="960">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-en="Everything in <span>one place</span>">Alles an <span>einem Ort</span></h2>
+    <p class="sub" data-en="What KnoxxFit can do. New features arrive regularly, many of them suggested by the community.">Was KnoxxFit kann. Neue Funktionen kommen regelmäßig dazu, viele davon aus der Community.</p>
+    <div class="grid">
+      <div class="f"><i style="background:rgba(31,203,107,.15)">🍽️</i><h3 data-en="Calories &amp; macros">Kalorien &amp; Makros</h3><p data-en="Daily goal from your body data, protein, carbs and fat at a glance, recipes and nutrition plans.">Tagesziel aus deinen Körperdaten, Eiweiß, Kohlenhydrate und Fett auf einen Blick, Rezepte und Ernährungspläne.</p></div>
+      <div class="f"><i style="background:rgba(242,183,5,.15)">▥</i><h3 data-en="Scanner">Scanner</h3><p data-en="Scan a barcode and the nutrition facts fill in by themselves. Or photograph your plate and the app estimates the dish, right on your phone.">Barcode scannen und die Nährwerte füllen sich selbst aus. Oder den Teller fotografieren, die App schätzt das Gericht direkt auf dem Handy.</p></div>
+      <div class="f"><i style="background:rgba(229,72,77,.15)">🏋️</i><h3 data-en="Training">Training</h3><p data-en="Plans and splits, exercises by muscle group, rest timer, cardio and progress curves.">Pläne und Splits, Übungen nach Muskelgruppe, Pausen-Timer, Cardio und Fortschrittskurven.</p></div>
+      <div class="f"><i style="background:rgba(47,111,219,.18)">💧</i><h3 data-en="Water &amp; creatine">Wasser &amp; Kreatin</h3><p data-en="Your glass fills up during the day. The goal adapts to your weight and your workouts.">Dein Glas füllt sich über den Tag. Das Ziel passt sich deinem Gewicht und deinem Training an.</p></div>
+      <div class="f"><i style="background:rgba(139,92,246,.18)">🏆</i><h3 data-en="Motivation">Motivation</h3><p data-en="Streaks, levels, badges and a monthly challenge, alone or with friends.">Serien, Level, Abzeichen und eine Monats-Challenge, allein oder mit Freunden.</p></div>
+      <div class="f"><i style="background:rgba(31,203,107,.15)">🎨</i><h3 data-en="Your style">Dein Stil</h3><p data-en="Several designs, colours and widgets. Show only the cards you really need.">Mehrere Designs, Farben und Widgets. Zeig nur die Karten, die du wirklich brauchst.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-en="See for <span>yourself</span>">Schau <span>selbst</span></h2>
+    <div class="shots">
+      <img data-shot="1-heute" src="img/1-heute-de.webp" alt="Heute" loading="lazy" width="540" height="960">
+      <img data-shot="2-essen" src="img/2-essen-de.webp" alt="Essen" loading="lazy" width="540" height="960">
+      <img data-shot="3-personalisieren" src="img/3-personalisieren-de.webp" alt="Personalisieren" loading="lazy" width="540" height="960">
+      <img data-shot="4-training" src="img/4-training-de.webp" alt="Training" loading="lazy" width="540" height="960">
+      <img data-shot="5-monats-challenge" src="img/5-monats-challenge-de.webp" alt="Monats-Challenge" loading="lazy" width="540" height="960">
+      <img data-shot="8-fortschritt" src="img/8-fortschritt-de.webp" alt="Fortschritt" loading="lazy" width="540" height="960">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap priv">
+    <div>
+      <div class="big">0</div>
+      <h2 data-en="Ads, trackers, cookies">Werbung, Tracker, Cookies</h2>
+      <p class="sub" data-en="Your weight and your meals are nobody's business. That's why they stay on your phone.">Dein Gewicht und dein Essen gehen niemanden etwas an. Deshalb bleiben sie auf deinem Handy.</p>
+    </div>
+    <ul>
+      <li><b>✓</b> <span data-en="All entries are stored only on your device.">Alle Einträge liegen nur auf deinem Gerät.</span></li>
+      <li><b>✓</b> <span data-en="Barcode and meal photos are analysed on your phone.">Barcode- und Gericht-Fotos werden auf dem Handy ausgewertet.</span></li>
+      <li><b>✓</b> <span data-en="Backup as a file, whenever you want.">Sicherung als Datei, wann du willst.</span></li>
+      <li><b>✓</b> <span data-en="This website sets no cookies and loads nothing from third parties.">Diese Webseite setzt keine Cookies und lädt nichts von Dritten.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap">
+    <h2 data-en="Join <span>in</span>">Mach <span>mit</span></h2>
+    <p class="sub" data-en="Ideas, bugs, wishes: tell us. A lot of what's in KnoxxFit today came from testers.">Ideen, Fehler, Wünsche: sag es uns. Vieles, was heute in KnoxxFit steckt, kam von Testern.</p>
+    <div class="cards2">
+      <a class="c" href="https://discord.gg/zuG4DjdHar" rel="noopener"><span class="ic">💬</span><h3>Discord</h3><p data-en="Knoxx HQ: news, feedback and suggestions.">Knoxx HQ: Neuigkeiten, Feedback und Vorschläge.</p></a>
+      <a class="c" href="https://knoxxfit.knoxxapps.workers.dev/testen"><span class="ic">🧪</span><h3 data-en="Become a tester">Tester werden</h3><p data-en="Get the Android app from Google Play before everyone else.">Die Android-App vorab aus Google Play holen.</p></a>
+      <a class="c" href="https://www.twitch.tv/arcknoxx" rel="noopener"><span class="ic">🎮</span><h3>Twitch</h3><p data-en="Behind the scenes live with ArcKnoxx.">Hinter den Kulissen, live bei ArcKnoxx.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="final">
+  <div class="wrap">
+    <h2 data-en="Contact">Kontakt</h2>
+    <p class="sub" style="margin:0 auto 26px" data-en="Questions, press or partnerships: just write to us.">Fragen, Presse oder Kooperationen: schreib uns einfach.</p>
+    <div class="cta">
+      <a class="btn main" href="mailto:knoxxapps@gmail.com">knoxxapps@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>© 2026 Knoxx Apps</span>
+    <span>
+      <a href="https://arcknoxx.github.io/knoxxfit/knoxx-apps/impressum.html" data-en="Imprint">Impressum</a> ·
+      <a href="https://arcknoxx.github.io/knoxxfit/knoxx-apps/webseite-datenschutz.html" data-en="Privacy (website)">Datenschutz (Webseite)</a> ·
+      <a href="https://knoxxfit.knoxxapps.workers.dev/datenschutz" data-en="Privacy (KnoxxFit)">Datenschutz (KnoxxFit)</a> ·
+      <a href="https://arcknoxx.github.io/" data-en="All legal texts">Alle Rechtstexte</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var els = document.querySelectorAll("[data-en]"), de = [], btn = document.getElementById("lang"),
+      shots = document.querySelectorAll("[data-shot]");
+  els.forEach(function(e, i){ de[i] = e.innerHTML; });
+  function set(l){
+    els.forEach(function(e, i){ e.innerHTML = l === "en" ? e.getAttribute("data-en") : de[i]; });
+    shots.forEach(function(img){ img.src = "img/" + img.getAttribute("data-shot") + "-" + l + ".webp"; });
+    document.documentElement.lang = l; btn.textContent = l === "en" ? "DE" : "EN";
+  }
+  var q = (location.search.match(/[?&]lang=(de|en)/) || [])[1];
+  var l = q || ((navigator.language || "de").slice(0, 2) === "de" ? "de" : "en");
+  if (l === "en") set("en");
+  btn.addEventListener("click", function(){ l = l === "en" ? "de" : "en"; set(l); });
+})();
+</script>
+</body>
+</html>

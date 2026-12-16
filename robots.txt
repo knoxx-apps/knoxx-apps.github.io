@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://knoxx-apps.github.io/sitemap.xml
